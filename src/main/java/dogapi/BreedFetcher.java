@@ -3,7 +3,7 @@ package dogapi;
 import java.util.List;
 
 /**
- * Interface for the service of getting sub breeds of a given dog breed.
+ * Interface for the service f getting sub breeds of a given dog breed.
  */
 public interface BreedFetcher {
 
