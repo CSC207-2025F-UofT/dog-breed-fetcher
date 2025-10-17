@@ -29,17 +29,10 @@ public class CachingBreedFetcher implements BreedFetcher {
             return cache.get(breed);
         }
 
-        try {
-            List<String> result = innerFetcher.getSubBreeds(breed);
-            cache.put(breed, result);
-            callsMade += 1;
-            return result;
-        } catch (BreedNotFoundException e) {
-            throw e;
-        }
-    }
+        callsMade++;
 
-    public int getCallsMade() {
-        return callsMade;
+        List<String> result = innerFetcher.getSubBreeds(breed);
+        cache.put(breed, result);
+        return result;
     }
 }
