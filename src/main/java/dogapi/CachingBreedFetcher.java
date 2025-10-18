@@ -20,12 +20,26 @@ public class CachingBreedFetcher implements BreedFetcher {
     }
 
     @Override
-    public List<String> getSubBreeds(String breed) {
-        // return statement included so that the starter code can compile and run.
-        return new ArrayList<>();
+    public List<String> getSubBreeds(String breed) throws BreedNotFoundException {
+        String key = normalize(breed);
+        if (cache.containsKey(key)) {
+            return new ArrayList<>(cache.get(key));
+        }
+
+        callsMade++;
+        List<String> subs = fetcher.getSubBreeds(breed);
+        List<String> copy = new ArrayList<>(subs);
+        cache.put(key, Collections.unmodifiableList(copy));
+        return new ArrayList<>(copy);
     }
 
     public int getCallsMade() {
         return callsMade;
     }
+
+    private static String normalize(String breed) {
+        return breed == null ? "null" : breed.trim().toLowerCase(Locale.ROOT);
+    }
+}
+
 }
